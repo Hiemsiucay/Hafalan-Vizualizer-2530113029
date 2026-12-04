@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizer Target Hafalan Al-Qur'an & Hadits (MTs/MA)</title>
+
+  <!-- Terapkan tema tersimpan SEBELUM CSS dimuat agar tidak ada kedipan tema -->
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        if (localStorage.getItem("hafalan_theme") === "dark") theme = "dark";
+      } catch (e) { /* localStorage bisa diblokir; pakai tema terang */ }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>Target Hafalan Visualizer</h1>
+      <p>Al-Qur'an & Hadits (Bukhari / Muslim) — Jenjang MTs & MA</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btn-theme" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang">🌙 Gelap</button>
+      <button class="btn btn-danger-outline" onclick="resetProgres()" title="Hapus semua tanda hafalan">Reset</button>
+    </div>
+  </header>
+
+  <!-- Visualizer Progres -->
+  <section class="card">
+    <div class="progress-grid">
+      <div>
+        <div class="prog-label">
+          <span>Total Ketuntasan</span>
+          <span id="stat-total">0% (0/6)</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="bar-total"></div></div>
+      </div>
+      <div>
+        <div class="prog-label">
+          <span>Ayat Al-Qur'an</span>
+          <span id="stat-quran">0/3</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="bar-quran"></div></div>
+      </div>
+      <div>
+        <div class="prog-label">
+          <span>Hadits</span>
+          <span id="stat-hadis">0/3</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill accent" id="bar-hadis"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teken Nominasi -->
+  <section class="nominasi-panel">
+    <div class="nominasi-top">
+      <div>
+        <div class="nominasi-title">Teken Nominasi Setoran</div>
+        <div class="nominasi-sub">Acak murni khusus materi yang <strong>belum hafal</strong> (sesuai jenjang terpilih)</div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-primary" id="btn-acak-surat" onclick="tekenNominasi('quran')">Acak Surat</button>
+        <button class="btn btn-accent" id="btn-acak-hadis" onclick="tekenNominasi('hadis')">Acak Hadits</button>
+      </div>
+    </div>
+    <div class="nominasi-result" id="nominasi-box">Pilih tombol acak untuk menentukan target setoran berikutnya</div>
+  </section>
+
+  <!-- Sistem Pilah (Filter) -->
+  <section class="filter-bar">
+    <div class="pill-group" role="group" aria-label="Pilah Kategori">
+      <button class="pill active" onclick="setKategori('semua', this)">Semua</button>
+      <button class="pill" onclick="setKategori('quran', this)">Ayat</button>
+      <button class="pill" onclick="setKategori('hadis', this)">Hadits</button>
+    </div>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <select class="select-filter" id="filter-jenjang" onchange="render()">
+        <option value="semua">Semua Jenjang (MTs & MA)</option>
+        <option value="MTs">Jenjang MTs</option>
+        <option value="MA">Jenjang MA</option>
+      </select>
+
+      <select class="select-filter" id="filter-status" onchange="render()">
+        <option value="semua">Semua Status</option>
+        <option value="belum">Belum Hafal</option>
+        <option value="sudah">Sudah Hafal</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Daftar Materi -->
+  <main class="list-grid" id="materi-list"></main>
+</div>
+
+<footer>
+  &copy; Faisal Ibrahim - 2530113029
+</footer>
+
+<script src="js/app.js" defer></script>
+
+</body>
+</html>
