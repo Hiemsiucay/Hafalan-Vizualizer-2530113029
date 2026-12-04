@@ -32,6 +32,16 @@ proyek5/
 
 ## Cara Menjalankan (Live Preview)
 
+Aplikasi ini sudah **online dan siap dipakai langsung lewat browser** — tanpa perlu instalasi apa pun. Cukup buka tautan di bawah ini, lalu bagikan juga ke teman atau guru yang ingin mencoba:
+
+> 🔗 **Live Demo:** https://hiemsiucay.github.io/Hafalan-Vizualizer-2530113029/
+
+Halaman tersebut di-hosting otomatis lewat **GitHub Pages**, sehingga setiap perubahan yang masuk ke branch `main` akan langsung ikut diperbarui.
+
+### Menjalankan Secara Lokal (untuk pengembangan)
+
+Kalau kamu ingin mengubah kode atau mengembangkan proyek di komputer sendiri:
+
 1. **Kiro / VSCodium / fork VS Code lain**: ikon Live Preview di title bar editor sering tidak muncul (bug ekstensi Live Preview pada fork VS Code). Jalankan lewat Command Palette: `Ctrl+Shift+P` → **Live Preview: Start Server**, atau klik kanan `index.html` di Explorer → **Show Preview**. Jika perintah itu tidak ada, ekstensinya belum terpasang.
 2. **VS Code + Live Server**: klik kanan `index.html` → *Open with Live Server*.
 3. **Server bawaan proyek (tanpa ekstensi)**: jalankan `node tools/preview-server.js`, lalu buka `http://localhost:5500`.
@@ -39,10 +49,11 @@ proyek5/
 
 ## Cara Penggunaan
 
-1. Buka `index.html` melalui Live Preview / Live Server.
+1. Buka **Live Demo** di https://hiemsiucay.github.io/Hafalan-Vizualizer-2530113029/ melalui browser favoritmu.
 2. Gunakan tombol **Gelap / Terang** di kanan atas untuk menyesuaikan tampilan layar.
 3. Gunakan bilah pilah untuk menyaring materi berdasarkan jenjang atau status hafalan.
 4. Tekan **Acak Surat** atau **Acak Hadits** untuk mengundi target setoran berikutnya dari daftar materi yang belum hafal.
+5. Tandai materi yang sudah dikuasai sebagai **Sudah Hafal** agar tidak muncul lagi di undian berikutnya.
 
 ## Catatan Teknis Versi Ini
 
@@ -55,3 +66,24 @@ proyek5/
 - **Keterangan:** copyright devlop by Faisal Ibrahim-NIM 2530113029-
 - **Pengembang:** Faisal Ibrahim
 - **NIM:** 2530113029
+
+## Kolaborasi & Kontribusi
+
+Proyek ini **terbuka untuk siapa saja yang ingin mengembangkan atau berkolaborasi**. Kalau kamu punya ide fitur baru, menemukan bug, atau ingin memperbaiki tampilan dan dokumentasi, kamu sangat dipersilakan ikut berkontribusi:
+
+1. **Fork** repositori ini ke akun GitHub kamu.
+2. Buat branch baru dengan nama yang jelas, misalnya:
+   ```bash
+   git checkout -b fitur/nama-fitur
+   ```
+3. Lakukan perubahan, lalu **commit** dengan pesan yang deskriptif:
+   ```bash
+   git commit -m "Tambah fitur ..."
+   ```
+4. **Push** branch kamu ke repositori hasil fork:
+   ```bash
+   git push origin fitur/nama-fitur
+   ```
+5. Buka **Pull Request** ke branch `main` repositori asli (`Hiemsiucay/Hafalan-Vizualizer-2530113029`) dan jelaskan perubahan yang kamu buat.
+
+Selain lewat Pull Request, kamu juga bisa membuka **Issues** untuk melaporkan bug atau mengusulkan ide. Kontribusi dalam bentuk apa pun — kode, desain, dokumentasi, maupun masukan — sangat kami hargai. 🙌
