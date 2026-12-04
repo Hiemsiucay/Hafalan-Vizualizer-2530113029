@@ -52,6 +52,6 @@ proyek5/
 
 ## Keterangan Pengembang
 
-- **Keterangan:** copyright devlop by Faisal Ibrahim-NIM 2030113029-
+- **Keterangan:** copyright devlop by Faisal Ibrahim-NIM 2530113029-
 - **Pengembang:** Faisal Ibrahim
-- **NIM:** 2030113029
+- **NIM:** 2530113029
